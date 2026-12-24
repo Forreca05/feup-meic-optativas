@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M.EIC — 1º ano, 2º semestre</title>
+<title>Optativas M.EIC — 1º ano, 2º semestre</title>
+<meta name="description" content="Compara as optativas do M.EIC da FEUP por tópicos, avaliação e notas, e vê o que os teus amigos vão escolher.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
@@ -71,7 +72,7 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 840px; margin: 0 auto; padding: 40px 20px 90px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 40px 20px 90px; }
 
   header { margin-bottom: 28px; }
   .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-text); background: var(--accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 12px; }
@@ -227,8 +228,102 @@
   .card-actions button[data-action="top"]:hover { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
   .card-actions button[data-action="discarded"]:hover { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
 
+  input, select, button { font-family: inherit; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 74px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .barra { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px; margin: 0 -20px 24px; padding: 10px 20px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .barra nav.jump { margin: 0; flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+  .barra nav.jump a { flex: none; }
+  .barra-top { flex: none; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--warning-text); background: var(--warning-bg); border-radius: 999px; padding: 7px 12px; text-decoration: none; }
+  .barra-top.ok { color: var(--success); background: var(--success-bg); }
+  .conta-chip { flex: none; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: 12.5px; font-weight: 600; text-decoration: none; }
+  .conta-chip .ti { font-size: 16px; margin-left: 6px; }
+
+  .temas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; border: 0; }
+  .temas legend { font-size: 13px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+  .tema { min-height: 32px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); border-radius: 999px; padding: 5px 12px; font: 500 12.5px "Inter", sans-serif; cursor: pointer; }
+  .tema:hover { border-color: var(--accent); color: var(--accent-text); }
+  .tema[aria-pressed="true"] { background: var(--accent-text); border-color: var(--accent-text); color: var(--surface); }
+  .tema small { opacity: .75; font-size: 11px; margin-left: 3px; }
+
+  .row { cursor: default; }
+  .row-top, .row-meta { cursor: pointer; }
+  .row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+  .row-meta .topico { font-size: 12px; color: var(--text-secondary); background: var(--surface-2); border-radius: 6px; padding: 3px 8px; }
+  .row-meta .topico.sim { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  .row-num { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .chev-btn, .icon-btn { flex: none; min-width: 32px; height: 32px; border: 0; background: none; color: var(--text-muted); cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .chev-btn:hover, .icon-btn:hover { background: var(--surface-2); }
+  .icon-btn .ti { font-size: 17px; }
+  .info-btn, .star-btn { width: 32px; height: 32px; }
+  .star-btn { flex: none; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .star-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+  .star-btn[aria-pressed="true"] { background: var(--accent-text); border-color: var(--accent-text); color: var(--surface); }
+  .detail { padding-left: 4px; }
+
+  .av { flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; }
+  .avs { display: flex; flex: none; }
+  .avs .av { border: 2px solid var(--surface); margin-left: -7px; width: 26px; height: 26px; }
+  .avs .mais { background: var(--surface-3); color: var(--text-secondary); }
+
+  .grupo { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 16px; }
+  .conta { position: sticky; top: 74px; }
+  .conta h3, .popular h3 { font-family: var(--font-display); font-size: 16px; margin: 0 0 4px; }
+  .conta p { font-size: 13px; color: var(--text-secondary); margin: 0 0 14px; }
+  .conta label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; }
+  .conta input[type="text"], .conta select { display: block; width: 100%; margin-top: 5px; height: 42px; font-size: 16px; min-width: 0; font-weight: 400; }
+  .conta-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .conta .fino { font-size: 12px; margin: 12px 0 0; }
+  #contaMsg { margin: 10px 0 0; color: var(--success); }
+  #contaMsg:empty { display: none; }
+  #contaMsg.mau { color: var(--danger); }
+  #grupoMsg { font-size: 13.5px; color: var(--text-secondary); margin: 0 0 12px; }
+  #grupoMsg:empty { display: none; }
+  .gente-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .pessoa { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .pessoa.eu { border-color: var(--accent); }
+  .pessoa-topo { display: flex; gap: 10px; align-items: center; }
+  .pessoa-topo > div { flex: 1; min-width: 0; }
+  .pessoa-topo .av { width: 36px; height: 36px; font-size: 13px; }
+  .pessoa h3 { font-size: 14.5px; margin: 0; overflow-wrap: anywhere; }
+  .pessoa-topo p { font-size: 12px; color: var(--text-secondary); margin: 1px 0 0; }
+  .pessoa-nota { font-size: 13px; color: var(--text-secondary); margin: 10px 0 0; overflow-wrap: anywhere; }
+  .pessoa ol, .popular ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
+  .pessoa li button, .popular li button { width: 100%; min-height: 32px; display: flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--text); font: 400 12.5px/1.35 "Inter", sans-serif; text-align: left; padding: 4px 6px; margin: 0 -6px; border-radius: 8px; cursor: pointer; }
+  .pessoa li button:hover, .popular li button:hover { background: var(--surface-2); }
+  .pessoa li.comum button { background: var(--accent-soft); }
+  .popular { margin-bottom: 14px; }
+  .pop-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pop-bar { flex: none; width: 28%; height: 7px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .pop-bar span { display: block; height: 100%; background: var(--accent); }
+
+  .tabela-wrap { overflow-x: auto; margin-top: 14px; }
+  .tabela { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .tabela th, .tabela td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); min-width: 150px; }
+  .tabela tbody th { min-width: 96px; font-weight: 500; color: var(--text-secondary); }
+  .tabela thead span:last-child { display: block; margin-top: 5px; font-weight: 600; }
+  .partilha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--accent-soft); color: var(--accent-text); border-radius: 14px; padding: 12px 16px; margin-bottom: 20px; font-size: 13.5px; }
+  .partilha p { margin: 0; flex: 1; min-width: 220px; }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 760px) {
+    .grupo { grid-template-columns: minmax(0, 1fr); }
+    .conta { position: static; }
+    .conta-chip span:not(.av) { display: none; }
+    .conta-chip { padding: 0 6px; }
+    .conta-chip .ti { margin: 0 4px; }
+    .nome { min-width: 0; }
+    .row-num { margin-left: 0; width: 100%; }
+    .row-num .compbar-wrap { flex: 1; }
+    .controls #search { flex: 1 1 100%; }
+    .controls select { flex: 1 1 40%; min-width: 0; }
+    .modal-overlay { padding: 12px; }
+    .modal { padding: 22px 18px; }
+  }
   @media (max-width: 700px) {
-    .board { grid-template-columns: 1fr; }
+    .board { grid-template-columns: minmax(0, 1fr); }
     h1 { font-size: 24px; }
   }
 </style>
@@ -239,34 +334,37 @@
   <span class="eyebrow"><i class="ti ti-school" aria-hidden="true"></i> M.EIC · FEUP</span>
   <h1>1º ano, 2º semestre</h1>
   <p>Laboratório de Gestão de Projetos (obrigatória) + 1º Grupo de Opção: escolhe 4 cadeiras opcionais (24 ECTS), sendo pelo menos 1 e no máximo 3 da área de Métodos Quantitativos e Gestão.</p>
-  <nav class="jump">
+</header>
+
+<div class="barra">
+  <nav class="jump" aria-label="Secções">
     <a href="#cadeiras"><i class="ti ti-list" aria-hidden="true" style="vertical-align:-2px;font-size:14px;"></i> Cadeiras</a>
-    <a href="#curiosidades"><i class="ti ti-bulb" aria-hidden="true" style="vertical-align:-2px;font-size:14px;"></i> Curiosidades</a>
-    <a href="#professores"><i class="ti ti-users" aria-hidden="true" style="vertical-align:-2px;font-size:14px;"></i> Professores</a>
     <a href="#preferencias"><i class="ti ti-drag-drop" aria-hidden="true" style="vertical-align:-2px;font-size:14px;"></i> Preferências</a>
     <a href="#resumo"><i class="ti ti-sparkles" aria-hidden="true" style="vertical-align:-2px;font-size:14px;"></i> Resumo</a>
+    <a href="#grupo"><i class="ti ti-users-group" aria-hidden="true" style="vertical-align:-2px;font-size:14px;"></i> Grupo</a>
+    <a href="#curiosidades"><i class="ti ti-bulb" aria-hidden="true" style="vertical-align:-2px;font-size:14px;"></i> Curiosidades</a>
+    <a href="#professores"><i class="ti ti-users" aria-hidden="true" style="vertical-align:-2px;font-size:14px;"></i> Professores</a>
   </nav>
-  <div class="data-actions">
-    <button type="button" id="exportBtn" class="btn btn-ghost btn-sm"><i class="ti ti-download" aria-hidden="true" style="vertical-align:-2px;"></i> Guardar as minhas escolhas</button>
-    <button type="button" id="importBtn" class="btn btn-ghost btn-sm"><i class="ti ti-upload" aria-hidden="true" style="vertical-align:-2px;"></i> Carregar ficheiro</button>
-    <input type="file" id="importFile" accept="application/json" style="display:none;">
-    <span id="dataActionMsg" class="data-msg"></span>
-  </div>
-</header>
+  <a class="barra-top" id="barraTop" href="#preferencias"></a>
+  <a class="conta-chip" id="contaChip" href="#grupo"><i class="ti ti-user-plus" aria-hidden="true"></i><span>Criar conta</span></a>
+</div>
+<div class="partilha" id="partilha" hidden></div>
 
 <div id="cadeiras">
 <div class="controls">
-  <input id="search" type="text" placeholder="Procurar por nome ou sigla">
-  <select id="areaFilter"><option value="">Todas as áreas</option></select>
-  <select id="sortSel">
+  <input id="search" type="text" placeholder="Procurar por nome, tópico ou ferramenta" aria-label="Procurar cadeiras">
+  <select id="areaFilter" aria-label="Área"><option value="">Todas as áreas</option></select>
+  <select id="sortSel" aria-label="Ordenar">
     <option value="area">Ordenar: área</option>
     <option value="nome">Ordenar: nome</option>
     <option value="exame">Ordenar: peso do exame</option>
     <option value="trabalho">Ordenar: peso de trabalho/projeto</option>
     <option value="media">Ordenar: nota média (2025/26)</option>
     <option value="aprovacao">Ordenar: taxa de aprovação (2025/26)</option>
+    <option value="grupo">Ordenar: mais escolhidas pelo grupo</option>
   </select>
 </div>
+<fieldset class="temas" id="temas"><legend>O que queres aprender?</legend></fieldset>
 <label class="checkline"><input id="noExamOnly" type="checkbox"> Mostrar só cadeiras sem exame final</label>
 
 <div class="legend">
@@ -279,30 +377,11 @@
   <span class="legend-item"><span class="dot" style="background:#D4537E;"></span>Apresentação</span>
   <span class="legend-item"><span class="dot" style="background:#639922;"></span>Trab. de campo</span>
 </div>
-<p class="subhint">Clica numa cadeira para ver horas de contacto, tecnologias e a distribuição de notas de 2025/26 (verde = aprovado, laranja = reprovado/faltas). <i class="ti ti-server" aria-hidden="true" style="font-size:13px;color:var(--accent);vertical-align:-2px;"></i> = cadeira mais backend / low-level.</p>
+<p class="subhint">Marca com a estrela as que te interessam. Clica numa cadeira para ver horas de contacto, tecnologias e a distribuição de notas de 2025/26 (verde = aprovado, laranja = reprovado/faltas). <i class="ti ti-server" aria-hidden="true" style="font-size:13px;color:var(--accent);vertical-align:-2px;"></i> = cadeira mais backend / low-level.</p>
 
 <div id="list"></div>
 <p id="emptyMsg">Nenhuma cadeira corresponde aos filtros.</p>
 </div>
-
-<section class="section" id="curiosidades">
-  <div class="section-head">
-    <span class="eyebrow"><i class="ti ti-bulb" aria-hidden="true"></i> Curiosidades</span>
-    <h2>Factos rápidos sobre o grupo de opção</h2>
-    <p class="hint">Superlativos calculados a partir dos dados de 2025/26 — úteis para desmontar mitos tipo "toda a gente reprova a X".</p>
-  </div>
-  <div class="fact-grid" id="factGrid"></div>
-</section>
-
-<section class="section" id="professores">
-  <div class="section-head">
-    <span class="eyebrow"><i class="ti ti-users" aria-hidden="true"></i> Corpo docente</span>
-    <h2>Professores</h2>
-    <p class="hint">Quem dá cada cadeira em 2026/27 — clica numa cadeira para abrir a ficha completa.</p>
-  </div>
-  <input id="profSearch" type="text" placeholder="Procurar por nome de professor">
-  <div class="prof-grid" id="profGrid"></div>
-</section>
 
 <section class="section" id="preferencias">
   <div class="section-head">
@@ -332,13 +411,19 @@
     <div class="stat"><p>Da área de Gestão</p><p id="rankGest">0 (precisas de 1-3)</p></div>
     <p id="rankStatus" class="status">Arrasta 4 opcionais para "Top escolhas", sendo pelo menos 1 de Gestão.</p>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-    <button type="button" id="resetRank" class="btn btn-ghost">
-      <i class="ti ti-refresh" aria-hidden="true" style="vertical-align:-2px;"></i> Reiniciar ranking
-    </button>
-    <button type="button" id="autoPickBtn" class="btn btn-ghost">
-      <i class="ti ti-dice-5" aria-hidden="true" style="vertical-align:-2px;"></i> Escolhe por mim
-    </button>
+  <div class="acoes">
+    <button type="button" id="autoPickBtn" class="btn"><i class="ti ti-wand" aria-hidden="true"></i> Completa por mim</button>
+    <button type="button" id="linkBtn" class="btn btn-ghost"><i class="ti ti-link" aria-hidden="true"></i> Copiar link da lista</button>
+    <button type="button" id="exportBtn" class="btn btn-ghost"><i class="ti ti-download" aria-hidden="true"></i> Guardar ficheiro</button>
+    <button type="button" id="importBtn" class="btn btn-ghost"><i class="ti ti-upload" aria-hidden="true"></i> Carregar ficheiro</button>
+    <button type="button" id="resetRank" class="btn btn-ghost"><i class="ti ti-refresh" aria-hidden="true"></i> <span>Recomeçar</span></button>
+    <input type="file" id="importFile" accept="application/json" style="display:none;">
+  </div>
+  <p id="dataActionMsg" class="data-msg" role="status"></p>
+  <p class="subhint" style="margin-top:8px;">"Completa por mim" mantém o que já tens no Top, ignora as descartadas e puxa pelos temas que escolheste em cima.</p>
+  <div id="comparar" hidden>
+    <h3 style="font-family:var(--font-display);font-size:17px;margin:28px 0 0;">Lado a lado</h3>
+    <div class="tabela-wrap" tabindex="0" role="region" aria-label="Comparação das tuas Top escolhas"><table class="tabela" id="tabela"></table></div>
   </div>
 </section>
 
@@ -385,11 +470,55 @@
   </div>
 </section>
 
-<footer>Dados do plano oficial do M.EIC (Sigarra FEUP), ocorrências 2025/2026. Feito por João para decidir as opcionais sem stress.</footer>
+<section class="section" id="grupo">
+  <div class="section-head">
+    <span class="eyebrow"><i class="ti ti-users-group" aria-hidden="true"></i> Grupo</span>
+    <h2>O que vai escolher cada um</h2>
+    <p class="hint">As "Top escolhas" de toda a gente, por ordem de preferência. A roxo, o que também está na tua lista.</p>
+  </div>
+  <div class="grupo">
+    <form class="card-surface conta" id="contaForm" autocomplete="off">
+      <h3 id="contaTitulo">Cria a tua conta</h3>
+      <p id="contaTexto"></p>
+      <label>Nome<input type="text" id="contaNome" maxlength="40" placeholder="Como os teus amigos te conhecem"></label>
+      <label>Em que ponto estás<select id="contaEstado"><option value="explorar">Ainda a explorar</option><option value="quase">Quase decidido</option><option value="decidido">Decidido</option></select></label>
+      <label>Nota (opcional)<input type="text" id="contaNota" maxlength="140" placeholder="Ex.: procuro grupo para GRS"></label>
+      <div class="conta-acoes"><button class="btn" id="contaBtn">Criar conta</button><button type="button" class="btn btn-ghost" id="contaApagar" hidden>Apagar conta</button></div>
+      <p id="contaMsg" role="status"></p>
+      <p class="fino">A conta fica neste browser. Quem tiver o link do site vê o teu nome, a nota e as escolhas.</p>
+    </form>
+    <div>
+      <div class="card-surface popular" id="popular" hidden><h3>Mais escolhidas</h3><ol id="popularLista"></ol></div>
+      <p id="grupoMsg" role="status">A abrir o grupo…</p>
+      <div class="gente-grid" id="genteGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="curiosidades">
+  <div class="section-head">
+    <span class="eyebrow"><i class="ti ti-bulb" aria-hidden="true"></i> Curiosidades</span>
+    <h2>Factos rápidos sobre o grupo de opção</h2>
+    <p class="hint">Superlativos calculados a partir dos dados de 2025/26 — úteis para desmontar mitos tipo "toda a gente reprova a X".</p>
+  </div>
+  <div class="fact-grid" id="factGrid"></div>
+</section>
+
+<section class="section" id="professores">
+  <div class="section-head">
+    <span class="eyebrow"><i class="ti ti-users" aria-hidden="true"></i> Corpo docente</span>
+    <h2>Professores</h2>
+    <p class="hint">Quem dá cada cadeira em 2026/27 — clica numa cadeira para abrir a ficha completa.</p>
+  </div>
+  <input id="profSearch" type="text" placeholder="Procurar por nome de professor">
+  <div class="prof-grid" id="profGrid"></div>
+</section>
+
+<footer>Dados do plano oficial do M.EIC (Sigarra FEUP), ocorrências 2025/2026. Confirma sempre na ficha oficial antes de te inscreveres. Feito por João para decidir as opcionais sem stress.</footer>
 </div>
 
 <div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalNome">
     <button type="button" class="modal-close" id="modalClose" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button>
     <div class="modal-head">
       <span class="badge" id="modalBadge"></span>
@@ -397,6 +526,9 @@
     </div>
     <h2 id="modalNome"></h2>
     <p class="modal-area" id="modalArea"></p>
+    <div id="modalGrupo"></div>
+    <h4>Tópicos</h4>
+    <div class="tags" id="modalTopicos"></div>
     <h4>Objetivos</h4>
     <p id="modalObjetivos"></p>
     <h4>No final, vais ser capaz de</h4>
@@ -414,6 +546,7 @@
   </div>
 </div>
 
+<script src="js/topicos.js"></script>
 <script>
 const AREA_LABELS = {
   gestao: "Métodos Quantitativos e Gestão",
@@ -576,6 +709,45 @@ const INFO_EXTRA = {"ASMA": {"objetivos": "A unidade curricular assume-se como d
 
 const DOCENTES = {"ASMA": ["Ana Paula Cunha da Rocha", "Rosaldo José Fernandes Rossetti"], "ASSO": ["Filipe Alexandre Pais de Figueiredo Correia"], "BDNR": ["Sérgio Sobral Nunes"], "CAC": ["Tânia Maria Pereira Lopes"], "CPA": ["Jorge Manuel Gomes Barbosa"], "CPM": ["Rui Pedro Ferreira Pinto"], "DDJD": ["Rui Pedro Amaral Rodrigues"], "EDAA": ["Jácome Miguel Costa da Cunha"], "ER": ["António Manuel Lucas Soares"], "GEE": ["Lia Raquel Neto Martins Lima Patricio", "José Pedro Coelho Rodrigues"], "GRS": ["Ana Cristina Costa Aguiar"], "GSAI": [], "GSSI": ["Fernando José Cassola Marques"], "LGP": ["Luís Filipe Pinto de Almeida Teixeira", "Gil Manuel Magalhães de Andrade Gonçalves"], "MFS": ["João Fernando Peixoto Ferreira", "Alexandra Sofia Ferreira Mendes"], "MK": ["Maria Gabriela Beirão dos Santos"], "O": ["Luís Gonçalo Rodrigues Reis Figueira"], "PLN": ["Henrique Daniel de Avelar Lopes Cardoso"], "PLR": ["Daniel Augusto Gama de Castro Silva"], "SAM": ["Aníbal João de Sousa Ferreira"], "SETR": ["Luis Miguel Pinho de Almeida"], "SR": ["André Filipe Pinto Coelho"], "SSI": ["José Manuel de Magalhães Cruz"], "TBD": ["Thiago Andrade Silva"], "VC": ["Luís Filipe Pinto de Almeida Teixeira"]};
 
+// pessoas do grupo (preenchido pelo js/contas.js)
+let gente = [];
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
+function sem(t){ return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function badge(c){ const ac = AREA_COLOR[c.area]; return '<span class="badge" style="background:'+ac.bg+';color:'+ac.text+';">'+c.sigla+'</span>'; }
+function avatar(p){
+  const w = p.nome.trim().split(/\s+/);
+  const ini = Array.from(w[0] || "?")[0] + (w.length > 1 ? Array.from(w[w.length-1])[0] : "");
+  let n = 0; for(let i=0;i<p.id.length;i++) n = (n*31 + p.id.charCodeAt(i)) % 360;
+  return '<span class="av" style="background:hsl('+n+' 55% 36%)" title="'+esc(p.nome)+'">'+esc(ini.toUpperCase())+'</span>';
+}
+function quem(sigla){ return gente.filter(function(p){ return p.top.indexOf(sigla) !== -1; }); }
+function avatares(sigla){
+  const q = quem(sigla);
+  if(!q.length) return "";
+  return '<span class="avs" role="img" aria-label="No Top de '+esc(q.map(function(p){ return p.nome; }).join(", "))+'">'+q.slice(0,3).map(avatar).join("")+(q.length>3?'<span class="av mais">+'+(q.length-3)+'</span>':'')+'</span>';
+}
+
+// temas escolhidos: filtram a lista e orientam o "Completa por mim"
+let temasSel = [];
+try { temasSel = (JSON.parse(localStorage.getItem("meic-temas")) || []).filter(function(t){ return TEMAS[t]; }); } catch(e) {}
+const temasEl = document.getElementById("temas");
+Object.keys(TEMAS).forEach(function(t){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tema"; b.dataset.tema = t;
+  b.setAttribute("aria-pressed", temasSel.indexOf(t) !== -1);
+  b.innerHTML = TEMAS[t] + ' <small>' + COURSES.filter(function(c){ return TOPICOS[c.sigla].temas.indexOf(t) !== -1; }).length + '</small>';
+  temasEl.appendChild(b);
+});
+temasEl.addEventListener("click", function(e){
+  const b = e.target.closest(".tema"); if(!b) return;
+  const i = temasSel.indexOf(b.dataset.tema);
+  if(i === -1) temasSel.push(b.dataset.tema); else temasSel.splice(i, 1);
+  b.setAttribute("aria-pressed", i === -1);
+  try { localStorage.setItem("meic-temas", JSON.stringify(temasSel)); } catch(x) {}
+  render();
+});
+const abertas = new Set();
+
 const areaSel = document.getElementById("areaFilter");
 Object.keys(AREA_LABELS).forEach(function(k){
   const o = document.createElement("option");
@@ -627,7 +799,8 @@ function histHtml(dist){
 }
 
 function render(){
-  const q = document.getElementById("search").value.trim().toLowerCase();
+  const q = sem(document.getElementById("search").value.trim());
+  const foco = document.activeElement && list.contains(document.activeElement) ? document.activeElement.dataset.k : null;
   const area = areaSel.value;
   const noExam = document.getElementById("noExamOnly").checked;
   const sortBy = document.getElementById("sortSel").value;
@@ -635,7 +808,9 @@ function render(){
   let items = COURSES.filter(function(c){
     if(area && c.area !== area) return false;
     if(noExam && c.exam !== false) return false;
-    if(q && !(c.nome.toLowerCase().indexOf(q) >= 0 || c.sigla.toLowerCase().indexOf(q) >= 0)) return false;
+    const tp = TOPICOS[c.sigla];
+    if(temasSel.length && !tp.temas.some(function(t){ return temasSel.indexOf(t) !== -1; })) return false;
+    if(q && sem([c.nome, c.sigla, c.resumo].concat(tp.lista, tp.temas.map(function(t){ return TEMAS[t]; }), c.tech).join(" ")).indexOf(q) < 0) return false;
     return true;
   });
 
@@ -645,6 +820,7 @@ function render(){
   items.sort(function(a,b){
     const sa = distStats(a.dist), sb = distStats(b.dist);
     if(sortBy==="nome") return a.nome.localeCompare(b.nome);
+    if(sortBy==="grupo") return quem(b.sigla).length-quem(a.sigla).length || a.nome.localeCompare(b.nome);
     if(sortBy==="exame") return examWeight(b)-examWeight(a);
     if(sortBy==="trabalho") return workWeight(b)-workWeight(a);
     if(sortBy==="media") return (sb&&sb.avg!==null?sb.avg:-1) - (sa&&sa.avg!==null?sa.avg:-1);
@@ -669,15 +845,24 @@ function render(){
 
     const backendIcon = c.backend ? '<i class="ti ti-server" title="Backend / low-level" aria-label="Backend / low-level" style="font-size:15px;color:var(--accent);flex:none;"></i>' : '';
 
+    const noTop = rank.top.indexOf(c.sigla) !== -1, aberta = abertas.has(c.sigla);
     top.innerHTML =
-      '<span class="badge" style="background:'+ac.bg+';color:'+ac.text+';">'+c.sigla+'</span>' +
-      backendIcon +
+      badge(c) + backendIcon +
       '<span class="nome">'+c.nome+(c.mandatory?' <small>(obrigatória)</small>':'')+'</span>' +
-      avgPill +
-      '<span class="compbar-wrap">'+compBar(c.comp)+'</span>' +
-      examLabel +
-      '<button type="button" class="info-btn" data-sigla="'+c.sigla+'" aria-label="Ver ficha completa de '+c.nome+'" title="Ver ficha completa"><i class="ti ti-info-circle" aria-hidden="true"></i></button>' +
-      '<i class="ti ti-chevron-down chev" aria-hidden="true"></i>';
+      avatares(c.sigla) +
+      (c.mandatory ? '' : '<button type="button" class="star-btn" data-k="s'+c.sigla+'" aria-pressed="'+noTop+'" aria-label="'+c.sigla+' nas Top escolhas" title="'+(noTop?'Tirar das':'Pôr nas')+' Top escolhas"><i class="ti ti-star" aria-hidden="true"></i></button>') +
+      '<button type="button" class="info-btn" data-k="i'+c.sigla+'" aria-label="Ver ficha completa de '+c.nome+'" title="Ver ficha completa"><i class="ti ti-info-circle" aria-hidden="true"></i></button>' +
+      '<button type="button" class="chev-btn" data-k="c'+c.sigla+'" aria-expanded="'+aberta+'" aria-label="Mais sobre '+c.sigla+'"><i class="ti ti-chevron-down chev" aria-hidden="true"></i></button>';
+
+    const tp = TOPICOS[c.sigla];
+    const meta = document.createElement("div");
+    meta.className = "row-meta";
+    meta.innerHTML = tp.lista.slice(0,4).map(function(t){
+        return '<span class="topico'+(q && sem(t).indexOf(q) >= 0 ? ' sim' : '')+'">'+t+'</span>';
+      }).join("") +
+      '<span class="row-num">'+avgPill+examLabel+'<span class="compbar-wrap">'+compBar(c.comp)+'</span></span>';
+    const star = top.querySelector(".star-btn");
+    if(star) star.addEventListener("click", function(e){ e.stopPropagation(); moveCard(c.sigla, noTop ? "unrated" : "top"); });
 
     top.querySelector(".info-btn").addEventListener("click", function(e){
       e.stopPropagation();
@@ -701,6 +886,7 @@ function render(){
 
     detail.innerHTML =
       '<p>'+c.resumo+'</p>' +
+      (tp.lista.length ? '<h4>Tópicos</h4><div class="tags">'+tp.lista.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join("")+'</div>' : '') +
       (compText ? '<p style="color:var(--text-muted);">'+compText+'</p>' : '') +
       (c.horas ? '<h4>Horas de contacto</h4><p>'+c.horas+'</p>' : '') +
       techHtml +
@@ -709,24 +895,30 @@ function render(){
       histHtml(c.dist) +
       statsLine;
 
-    top.addEventListener("click", function(){
-      const open = detail.style.display === "block";
-      detail.style.display = open ? "none" : "block";
-      row.classList.toggle("open", !open);
-    });
+    detail.style.display = aberta ? "block" : "none";
+    row.classList.toggle("open", aberta);
+    function alterna(){
+      const abre = !abertas.has(c.sigla);
+      if(abre) abertas.add(c.sigla); else abertas.delete(c.sigla);
+      detail.style.display = abre ? "block" : "none";
+      row.classList.toggle("open", abre);
+      top.querySelector(".chev-btn").setAttribute("aria-expanded", abre);
+    }
+    top.addEventListener("click", alterna);
+    meta.addEventListener("click", alterna);
 
     row.appendChild(top);
+    row.appendChild(meta);
     row.appendChild(detail);
     list.appendChild(row);
   });
+  if(foco){ const f = list.querySelector('[data-k="'+foco+'"]'); if(f) f.focus({ preventScroll: true }); }
 }
 
 document.getElementById("search").addEventListener("input", render);
 areaSel.addEventListener("change", render);
 document.getElementById("sortSel").addEventListener("change", render);
 document.getElementById("noExamOnly").addEventListener("change", render);
-
-render();
 
 const modalOverlay = document.getElementById("modalOverlay");
 
@@ -744,16 +936,25 @@ function openInfoModal(sigla){
   document.getElementById("modalTech").innerHTML = c.tech.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join("");
   document.getElementById("modalNome").textContent = c.nome;
   document.getElementById("modalArea").textContent = AREA_LABELS[c.area] + (c.mandatory ? " · obrigatória" : " · opcional");
-  document.getElementById("modalObjetivos").textContent = info.objetivos || c.resumo;
+  const obj = (info.objetivos || c.resumo).trim();
+  document.getElementById("modalObjetivos").textContent = obj.length > 650 && !/[.!?;]$/.test(obj) ? obj.replace(/\s+\S*$/, "") + "…" : obj;
+  const tp = TOPICOS[sigla];
+  document.getElementById("modalTopicos").innerHTML = tp.lista.concat(tp.temas.map(function(t){ return TEMAS[t]; })).filter(function(t,i,a){ return a.indexOf(t) === i; }).map(function(t){ return '<span class="tag">'+t+'</span>'; }).join("");
+  const q = quem(sigla);
+  document.getElementById("modalGrupo").innerHTML = q.length ? '<h4>No Top de</h4><p>'+q.map(function(p){ return esc(p.nome); }).join(", ")+'</p>' : "";
+  // as fichas trazem marcadores e a frase "deverão ser capazes de:" no meio da lista
+  const itens = function(l){ return l.map(function(x){ return x.replace(/^[•\-\s]+/, ""); }).filter(function(x){ return x.length > 2; }); };
+  const intro = info.aprendizagem.slice(0,3).findIndex(function(x){ return /:$/.test(x.trim()); });
+  const aprende = itens(info.aprendizagem.slice(intro + 1)), programa = itens(info.programa);
 
   const apEl = document.getElementById("modalAprendizagem");
-  apEl.innerHTML = info.aprendizagem.length
-    ? info.aprendizagem.map(function(a){ return '<li>'+a+'</li>'; }).join("")
+  apEl.innerHTML = aprende.length
+    ? aprende.map(function(a){ return '<li>'+a+'</li>'; }).join("")
     : '<li style="color:var(--text-muted);">Não disponível na ficha.</li>';
 
   const progEl = document.getElementById("modalPrograma");
-  progEl.innerHTML = info.programa.length
-    ? info.programa.map(function(p){ return '<li>'+p+'</li>'; }).join("")
+  progEl.innerHTML = programa.length
+    ? programa.map(function(p){ return '<li>'+p+'</li>'; }).join("")
     : '<li style="color:var(--text-muted);">Não disponível na ficha.</li>';
 
   const compText = c.comp.length ? c.comp.map(function(x){ return x[0]+" "+x[1]+"%"; }).join(" · ") : "Sem dados de avaliação.";
@@ -764,10 +965,22 @@ function openInfoModal(sigla){
   document.getElementById("modalDocentes").textContent = docentesList.length ? docentesList.join(", ") : "Não atribuído ainda.";
   document.getElementById("modalBiblio").textContent = info.biblio || "Não disponível na ficha.";
 
+  voltaFoco = document.activeElement;
   modalOverlay.classList.add("open");
+  modalOverlay.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalClose").focus();
 }
 
-function closeInfoModal(){ modalOverlay.classList.remove("open"); }
+let voltaFoco = null;
+function closeInfoModal(){
+  if(!modalOverlay.classList.contains("open")) return;
+  modalOverlay.classList.remove("open");
+  document.body.style.overflow = "";
+  if(voltaFoco && voltaFoco.isConnected) voltaFoco.focus({ preventScroll: true });
+}
+modalOverlay.addEventListener("keydown", function(e){ if(e.key === "Tab"){ e.preventDefault(); document.getElementById("modalClose").focus(); } });
+document.addEventListener("click", function(e){ const b = e.target.closest("[data-ficha]"); if(b) openInfoModal(b.dataset.ficha); });
 document.getElementById("modalClose").addEventListener("click", closeInfoModal);
 modalOverlay.addEventListener("click", function(e){ if(e.target === modalOverlay) closeInfoModal(); });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeInfoModal(); });
@@ -849,20 +1062,24 @@ document.getElementById("profSearch").addEventListener("input", function(e){ ren
 
 const RANK_KEY = "meic-ranking-2026";
 const OPTIONAL_COURSES = COURSES.filter(function(c){ return !c.mandatory; });
-let rank = null;
-try { rank = JSON.parse(localStorage.getItem(RANK_KEY)); } catch(e) { rank = null; }
-if(!rank || !rank.unrated || !rank.top || !rank.discarded){
-  rank = { unrated: OPTIONAL_COURSES.map(function(c){ return c.sigla; }), top: [], discarded: [] };
-} else {
-  const known = OPTIONAL_COURSES.map(function(c){ return c.sigla; });
-  const placed = rank.unrated.concat(rank.top, rank.discarded);
-  known.forEach(function(s){ if(placed.indexOf(s) === -1) rank.unrated.push(s); });
-  ["unrated","top","discarded"].forEach(function(col){
-    rank[col] = rank[col].filter(function(s){ return known.indexOf(s) !== -1; });
+function normRank(r){
+  const known = OPTIONAL_COURSES.map(function(c){ return c.sigla; }), visto = new Set(), n = {};
+  ["top","discarded","unrated"].forEach(function(col){
+    n[col] = (r && Array.isArray(r[col]) ? r[col] : []).filter(function(s){ return known.indexOf(s) !== -1 && !visto.has(s) && visto.add(s); });
   });
+  known.forEach(function(s){ if(!visto.has(s)) n.unrated.push(s); });
+  return n;
 }
+function lerRank(){ try { return normRank(JSON.parse(localStorage.getItem(RANK_KEY))); } catch(e) { return normRank(null); } }
+let rank = lerRank();
+// a mesma página aberta noutro separador
+addEventListener("storage", function(e){ if(e.key === RANK_KEY){ rank = lerRank(); renderBoard(); render(); } });
 
-function saveRank(){ localStorage.setItem(RANK_KEY, JSON.stringify(rank)); }
+function saveRank(){
+  try { localStorage.setItem(RANK_KEY, JSON.stringify(rank)); } catch(e) {}
+  render();
+  document.dispatchEvent(new Event("rank"));
+}
 function courseBySigla(s){ return COURSES.find(function(c){ return c.sigla === s; }); }
 
 function moveCard(sigla, toCol){
@@ -899,10 +1116,10 @@ function cardHtml(sigla, col, idx){
       '<button type="button" data-action="discarded"><i class="ti ti-x" aria-hidden="true"></i>&nbsp;Descartar</button>';
   } else if(col === "top"){
     actions =
-      '<button type="button" data-action="up" '+(idx===0?"disabled":"")+'><i class="ti ti-arrow-up" aria-hidden="true"></i></button>' +
-      '<button type="button" data-action="down"><i class="ti ti-arrow-down" aria-hidden="true"></i></button>' +
-      '<button type="button" data-action="unrated"><i class="ti ti-arrow-back-up" aria-hidden="true"></i></button>' +
-      '<button type="button" data-action="discarded"><i class="ti ti-x" aria-hidden="true"></i></button>';
+      '<button type="button" data-action="up" aria-label="Subir" '+(idx===0?"disabled":"")+'><i class="ti ti-arrow-up" aria-hidden="true"></i></button>' +
+      '<button type="button" data-action="down" aria-label="Descer" '+(idx===rank.top.length-1?"disabled":"")+'><i class="ti ti-arrow-down" aria-hidden="true"></i></button>' +
+      '<button type="button" data-action="unrated" aria-label="Voltar a Por avaliar"><i class="ti ti-arrow-back-up" aria-hidden="true"></i></button>' +
+      '<button type="button" data-action="discarded" aria-label="Descartar"><i class="ti ti-x" aria-hidden="true"></i></button>';
   } else {
     actions = '<button type="button" data-action="unrated"><i class="ti ti-arrow-back-up" aria-hidden="true"></i>&nbsp;Reavaliar</button>' +
       '<button type="button" data-action="top"><i class="ti ti-star" aria-hidden="true"></i>&nbsp;Top</button>';
@@ -1007,7 +1224,7 @@ function renderRankStats(){
   document.getElementById("rankGest").textContent = gestCount + " (precisas de 1-3)";
   const status = document.getElementById("rankStatus");
   if(n===4 && gestCount>=1 && gestCount<=3){
-    status.textContent = "Ranking válido: cumpre a regra do 1º Grupo de Opção.";
+    status.textContent = "Escolha válida: cumpre a regra do 1º Grupo de Opção.";
     status.classList.add("ok");
   } else {
     let msgs = [];
@@ -1017,38 +1234,98 @@ function renderRankStats(){
     status.textContent = msgs.join(" · ") || "Continua a organizar.";
     status.classList.remove("ok");
   }
+  const bt = document.getElementById("barraTop"), ok = status.classList.contains("ok");
+  bt.textContent = n + "/4" + (ok ? " ✓" : "");
+  bt.classList.toggle("ok", ok);
+  bt.setAttribute("aria-label", n + " de 4 escolhidas. " + status.textContent);
+  renderComparar();
   if(typeof renderSummary === "function") renderSummary();
 }
 
-document.getElementById("resetRank").addEventListener("click", function(){
-  rank = { unrated: OPTIONAL_COURSES.map(function(c){ return c.sigla; }), top: [], discarded: [] };
-  saveRank();
-  renderBoard();
-});
-
-function shuffle(arr){
-  const a = arr.slice();
-  for(let i=a.length-1;i>0;i--){
-    const j = Math.floor(Math.random()*(i+1));
-    const tmp = a[i]; a[i]=a[j]; a[j]=tmp;
-  }
-  return a;
+function renderComparar(){
+  const cs = rank.top.map(courseBySigla);
+  document.getElementById("comparar").hidden = cs.length < 2;
+  if(cs.length < 2) return;
+  const linha = function(t, f){ return '<tr><th scope="row">'+t+'</th>'+cs.map(function(c){ return '<td>'+(f(c)||"—")+'</td>'; }).join("")+'</tr>'; };
+  const st = function(c, k, n, u){ const s = distStats(c.dist); return s && s[k] !== null ? s[k].toFixed(n)+u : ""; };
+  document.getElementById("tabela").innerHTML =
+    '<thead><tr><td></td>'+cs.map(function(c){ return '<th scope="col">'+badge(c)+'<span>'+c.nome+'</span></th>'; }).join("")+'</tr></thead><tbody>' +
+    linha("Tópicos", function(c){ return TOPICOS[c.sigla].lista.slice(0,5).join(", "); }) +
+    linha("Ferramentas", function(c){ return c.tech.join(", "); }) +
+    linha("Avaliação", function(c){ return c.comp.map(function(x){ return x[0]+" "+x[1]+"%"; }).join("<br>"); }) +
+    linha("Nota média", function(c){ return st(c, "avg", 1, ""); }) +
+    linha("Aprovação", function(c){ return st(c, "passRate", 0, "%"); }) +
+    linha("Docentes", function(c){ return (DOCENTES[c.sigla]||[]).join(", "); }) + '</tbody>';
 }
 
-document.getElementById("autoPickBtn").addEventListener("click", function(){
-  const gestao = shuffle(OPTIONAL_COURSES.filter(function(c){ return c.area==="gestao"; }).map(function(c){ return c.sigla; }));
-  const outros = shuffle(OPTIONAL_COURSES.filter(function(c){ return c.area!=="gestao"; }).map(function(c){ return c.sigla; }));
-  const gestaoCount = 1 + Math.floor(Math.random()*Math.min(3, gestao.length));
-  const picked = shuffle(gestao.slice(0, gestaoCount).concat(outros.slice(0, 4-gestaoCount)));
-  const rest = OPTIONAL_COURSES.map(function(c){ return c.sigla; }).filter(function(s){ return picked.indexOf(s)===-1; });
-  rank = { unrated: rest, top: picked, discarded: [] };
+document.getElementById("resetRank").addEventListener("click", function(e){
+  const b = e.currentTarget, t = b.querySelector("span");
+  if(!b.dataset.sim){ b.dataset.sim = 1; t.textContent = "Apagar a lista?"; setTimeout(function(){ delete b.dataset.sim; t.textContent = "Recomeçar"; }, 4000); return; }
+  delete b.dataset.sim; t.textContent = "Recomeçar";
+  rank = normRank(null);
   saveRank();
   renderBoard();
 });
 
+// Experimenta todas as combinações válidas que incluem o Top atual e fica com a que
+// cobre melhor os temas escolhidos. Nos empates, calha à sorte.
+document.getElementById("autoPickBtn").addEventListener("click", function(){
+  const base = rank.top.map(courseBySigla), falta = 4 - base.length;
+  if(falta <= 0) return showDataMsg(falta === 0 ? "Já tens 4 no Top. Tira uma para eu sugerir outra." : "Tens mais de 4 no Top. Tira algumas primeiro.", true);
+  const pool = rank.unrated.map(courseBySigla).filter(function(c){ return c.comp.length; }); // sem avaliação publicada = não foi lecionada
+  let melhor = null, pontos = -1;
+  (function junta(i, lista){
+    if(lista.length === 4){
+      const g = lista.filter(function(c){ return c.area === "gestao"; }).length;
+      if(g < 1 || g > 3) return;
+      const cobre = new Set(); let certas = 0;
+      lista.forEach(function(c){
+        const t = TOPICOS[c.sigla].temas.filter(function(x){ return temasSel.indexOf(x) !== -1; });
+        if(t.length) certas++;
+        t.forEach(function(x){ cobre.add(x); });
+      });
+      const p = cobre.size*2 + certas + Math.random()*0.9;
+      if(p > pontos){ pontos = p; melhor = lista; }
+      return;
+    }
+    for(let j=i;j<pool.length;j++) junta(j+1, lista.concat(pool[j]));
+  })(0, base);
+  if(!melhor) return showDataMsg("Não há combinação válida com o que tens. Precisas de 1 a 3 de Gestão: tira uma do Top ou recupera uma descartada.", true);
+  const novas = melhor.slice(base.length).map(function(c){ return c.sigla; });
+  rank.unrated = rank.unrated.filter(function(s){ return novas.indexOf(s) === -1; });
+  rank.top = rank.top.concat(novas);
+  saveRank();
+  renderBoard();
+  showDataMsg("Juntei " + novas.join(", ") + (temasSel.length ? ", a pensar em " + temasSel.map(function(t){ return TEMAS[t]; }).join(", ") + "." : " à sorte. Escolhe temas em cima para eu acertar melhor."));
+});
+
+// partilhar a lista por link, sem conta
+function copia(texto, ok){
+  const falha = function(){ prompt("Copia daqui:", texto); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(function(){ showDataMsg(ok); }, falha); else falha();
+}
+document.getElementById("linkBtn").addEventListener("click", function(){
+  if(!rank.top.length) return showDataMsg("Põe primeiro alguma cadeira no Top.", true);
+  copia(location.href.split("#")[0] + "#lista=" + rank.top.join(","), "Link copiado. Quem o abrir vê a tua lista.");
+});
+function verPartilha(){
+  const m = /^#lista=([A-Za-z,]+)$/.exec(location.hash.replace(/%2C/gi, ","));
+  if(!m) return;
+  const l = normRank({ top: m[1].toUpperCase().split(",") }).top, el = document.getElementById("partilha");
+  if(!l.length || l.join() === rank.top.join()) return;
+  el.innerHTML = '<p><b>Lista partilhada:</b> '+l.map(function(s){ return courseBySigla(s).nome; }).join(", ")+'</p><button type="button" class="btn btn-sm">'+(rank.top.length ? "Trocar a minha por esta" : "Usar esta lista")+'</button><button type="button" class="btn btn-ghost btn-sm">Fechar</button>';
+  const fecha = function(){ el.hidden = true; history.replaceState(null, "", location.pathname + location.search); };
+  const bs = el.querySelectorAll("button");
+  bs[0].addEventListener("click", function(){ rank = normRank({ top: l, discarded: rank.discarded.filter(function(s){ return l.indexOf(s) === -1; }) }); saveRank(); renderBoard(); fecha(); });
+  bs[1].addEventListener("click", fecha);
+  el.hidden = false;
+}
+addEventListener("hashchange", verPartilha);
+verPartilha();
+
+render();
 renderBoard();
 
-const SUMMARY_COMP_COLOR = COMP_COLOR;
 
 function renderSummary(){
   const placeholder = document.getElementById("summaryPlaceholder");
@@ -1098,10 +1375,10 @@ function renderSummary(){
   const profile = Object.keys(totals).map(function(k){ return [k, totals[k]/n]; }).sort(function(a,b){ return b[1]-a[1]; });
 
   document.getElementById("sumProfileBar").innerHTML = profile.map(function(p){
-    return '<span style="width:'+p[1]+'%;background:'+(SUMMARY_COMP_COLOR[p[0]]||"#888780")+';" title="'+p[0]+' '+p[1].toFixed(0)+'%"></span>';
+    return '<span style="width:'+p[1]+'%;background:'+(COMP_COLOR[p[0]]||"#888780")+';" title="'+p[0]+' '+p[1].toFixed(0)+'%"></span>';
   }).join("");
   document.getElementById("sumProfileLegend").innerHTML = profile.map(function(p){
-    return '<span class="legend-item"><span class="dot" style="background:'+(SUMMARY_COMP_COLOR[p[0]]||"#888780")+';"></span>'+p[0]+' '+p[1].toFixed(0)+'%</span>';
+    return '<span class="legend-item"><span class="dot" style="background:'+(COMP_COLOR[p[0]]||"#888780")+';"></span>'+p[0]+' '+p[1].toFixed(0)+'%</span>';
   }).join("");
 
   const examShare = totals["Exame"] ? totals["Exame"]/n : 0;
@@ -1115,9 +1392,11 @@ function renderSummary(){
 
   const techSet = [];
   courses.forEach(function(c){ c.tech.forEach(function(t){ if(techSet.indexOf(t) === -1) techSet.push(t); }); });
-  document.getElementById("sumTech").innerHTML = techSet.length
-    ? techSet.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join("")
-    : '<span style="font-size:12.5px;color:var(--text-muted);">Sem tecnologias específicas listadas para esta combinação.</span>';
+  const topSet = [];
+  courses.forEach(function(c){ TOPICOS[c.sigla].lista.slice(0,4).forEach(function(t){ if(topSet.indexOf(t) === -1) topSet.push(t); }); });
+  document.getElementById("sumTech").innerHTML = topSet.concat(techSet).length
+    ? topSet.concat(techSet).map(function(t){ return '<span class="tag">'+t+'</span>'; }).join("")
+    : '<span style="font-size:12.5px;color:var(--text-muted);">Sem tópicos listados para esta combinação.</span>';
 
   document.getElementById("copySummaryBtn").onclick = function(){
     const lines = [
@@ -1131,9 +1410,8 @@ function renderSummary(){
       vibe
     ]);
     const text = lines.join("\n");
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ showDataMsg("Resumo copiado."); });
-    }
+    copia(text, "Resumo copiado.");
+    document.getElementById("copySummaryBtn").lastChild.textContent = " Resumo copiado";
   };
 }
 
@@ -1170,10 +1448,10 @@ document.getElementById("importFile").addEventListener("change", function(e){
     try {
       const payload = JSON.parse(reader.result);
       if(payload.ranking && payload.ranking.unrated && payload.ranking.top && payload.ranking.discarded){
-        rank = payload.ranking;
+        rank = normRank(payload.ranking);
         saveRank();
         renderBoard();
-      }
+      } else throw new Error("formato");
       showDataMsg("Escolhas carregadas com sucesso.");
     } catch(err){
       showDataMsg("Não consegui ler este ficheiro.", true);
@@ -1187,8 +1465,12 @@ function showDataMsg(text, isError){
   const el = document.getElementById("dataActionMsg");
   el.textContent = text;
   el.style.color = isError ? "var(--danger)" : "var(--success)";
-  setTimeout(function(){ el.textContent = ""; }, 4000);
+  clearTimeout(showDataMsg.t);
+  showDataMsg.t = setTimeout(function(){ el.textContent = ""; }, 7000);
 }
 </script>
+<script src="js/config.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/contas.js"></script>
 </body>
 </html>
