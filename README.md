@@ -6,7 +6,7 @@ Regra do plano de estudos: além da Laboratório de Gestão de Projetos (obrigat
 
 ## O que tem
 
-- **Lista de cadeiras** — as 24 opções do grupo, com área científica, tipo/componentes de avaliação, horas de contacto, linguagens/ferramentas usadas, docentes e a distribuição de notas de 2025/26 (histograma + média + taxa de aprovação). Cada cadeira mostra os seus tópicos (DevOps, SDN, Transformers…). Filtro por tema e área, pesquisa por nome, tópico ou ferramenta, e ordenação por vários critérios (nome, área, peso de exame, peso de trabalho, nota média, taxa de aprovação). Cada cadeira tem um botão "i" com a ficha completa (objetivos, resultados de aprendizagem, programa e bibliografia).
+- **Lista de cadeiras** — as 24 opções do grupo, com área científica, tipo/componentes de avaliação, horas de contacto, linguagens/ferramentas usadas, docentes e a distribuição de notas de 2025/26 (histograma + média + taxa de aprovação). Cada cadeira mostra os seus tópicos (DevOps, SDN, Transformers…). Filtro por tema e área, pesquisa por nome, tópico ou ferramenta, e ordenação por vários critérios (nome, área, peso de exame, peso de trabalho, nota média, taxa de aprovação). Clicar numa cadeira abre a ficha completa (objetivos, resultados de aprendizagem, programa e bibliografia).
 - **Curiosidades** — superlativos calculados a partir dos dados (maior/menor média, maior/menor taxa de aprovação, mais estudantes avaliados, maior peso de exame, professor com mais cadeiras no grupo, quantas cadeiras não têm exame final).
 - **Professores** — quem dá cada cadeira em 2026/27, pesquisável por nome; clicar numa sigla abre a ficha completa dessa UC.
 - **Organiza as tuas preferências** — board estilo kanban ("Por avaliar" / "Top escolhas" / "Descartadas") com drag-and-drop e botões alternativos, para ranquear as opções pessoalmente. Valida em tempo real se a seleção em "Top escolhas" cumpre a regra das 24 ECTS e da área de Gestão. O botão "Completa por mim" preenche o que falta com uma combinação válida, a partir dos temas escolhidos e sem mexer no que já está no Top. Com 2 ou mais no Top aparece uma tabela a compará-las lado a lado.
@@ -26,6 +26,10 @@ Sem conta, tudo fica no `localStorage` do browser. Com conta, vão para o Supaba
 Para poderes apagar contas de outros, cria a tua conta no site e corre `insert into public.admins values ('O-TEU-ID');` (o id está em `select user_id, nome from public.optativas;`). A conta deste site é diferente da do Erasmus, por isso o id também é.
 
 A conta fica presa ao browser onde foi criada: noutro browser, ou se limpares os dados, começas de novo.
+
+## Links do SIGARRA
+
+Estão em `js/sigarra.js`, com o ano da ficha a que cada um aponta. VC não tem ficha própria e abre o plano de estudos. Quando saírem as fichas novas, basta trocar o número.
 
 ## Mudar os tópicos
 
@@ -47,4 +51,4 @@ e abrir `http://localhost:8092`.
 
 ## Stack
 
-HTML + CSS + JavaScript puro (sem frameworks), com Supabase para as contas. Fontes: Inter e Lexend (Google Fonts). Ícones: Tabler Icons.
+HTML + CSS + JavaScript puro (sem frameworks), com Supabase para as contas. Fonte: Archivo (Google Fonts). Cada área tem uma cor, definida nas variáveis `--a-…` do CSS. Ícones: Tabler Icons.

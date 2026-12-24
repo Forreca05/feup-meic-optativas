@@ -56,11 +56,11 @@
     $("genteGrid").innerHTML = ordem.map(function(p){
       const meu = p.id === uid, n = comum(p);
       return '<article class="pessoa' + (meu ? " eu" : "") + '"><div class="pessoa-topo">' + avatar(p) +
-        '<div><h3>' + esc(p.nome) + (meu ? " (tu)" : "") + '</h3><p>' + ESTADOS[p.estado] + (!meu && uid && n ? " · " + n + " em comum contigo" : "") + '</p></div>' +
+        '<div><h3>' + esc(p.nome) + (meu ? " (tu)" : "") + '</h3><p>' + ESTADOS[p.estado] + (!meu && uid && n ? ", " + n + " em comum contigo" : "") + '</p></div>' +
         (admin && !meu ? '<button type="button" class="icon-btn" data-apaga="' + esc(p.id) + '" aria-label="Apagar ' + esc(p.nome) + '"><i class="ti ti-trash" aria-hidden="true"></i></button>' : "") + '</div>' +
         (p.nota ? '<p class="pessoa-nota">' + esc(p.nota) + '</p>' : "") +
         (p.top.length ? '<ol>' + p.top.map(function(s){
-          return '<li' + (!meu && rank.top.indexOf(s) !== -1 ? ' class="comum"' : "") + '><button type="button" data-ficha="' + s + '">' + badge(courseBySigla(s)) + '<span>' + courseBySigla(s).nome + '</span></button></li>';
+          return '<li><button type="button"' + cor(courseBySigla(s)) + (rank.top.indexOf(s) !== -1 ? ' class="comum"' : "") + ' data-ficha="' + s + '"><b>' + s + '</b><span>' + courseBySigla(s).nome + '</span></button></li>';
         }).join("") + '</ol>' : '<p class="pessoa-nota">Ainda sem escolhas.</p>') + '</article>';
     }).join("");
 
@@ -69,7 +69,8 @@
     const pop = Object.keys(conta).sort(function(a, b){ return conta[b] - conta[a] || a.localeCompare(b); }).slice(0, 6);
     $("popular").hidden = gente.length < 2 || !pop.length;
     $("popularLista").innerHTML = pop.map(function(s){
-      return '<li><button type="button" data-ficha="' + s + '">' + badge(courseBySigla(s)) + '<span class="pop-nome">' + courseBySigla(s).nome + '</span><span class="pop-bar"><span style="width:' + (conta[s] / gente.length * 100) + '%"></span></span><b>' + conta[s] + '</b></button></li>';
+      const c = courseBySigla(s);
+      return '<li><button type="button"' + cor(c) + ' data-ficha="' + s + '"><span class="pop-bar" style="width:' + (conta[s] / gente.length * 100) + '%"></span><b>' + s + '</b><span class="pop-nome">' + c.nome + '</span><b>' + conta[s] + ' de ' + gente.length + '</b></button></li>';
     }).join("");
     render();
   }
