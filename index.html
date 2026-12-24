@@ -222,11 +222,23 @@
   .fact-value { margin: 5px 0 6px !important; font-size: 23px; font-weight: 800; font-stretch: 118%; line-height: 1.15; }
   .fact-value .badge { font-size: 20px; padding: 3px 10px; }
   .fact-sub { font-size: 14px; }
-  #profSearch { width: 100%; max-width: 420px; margin: 20px 0 8px; }
-  .prof-grid { columns: 3; column-gap: 36px; }
-  .prof { break-inside: avoid; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 7px 0; border-bottom: 1px solid var(--border); }
-  .prof p { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.3; }
-  .prof .badge { min-height: 32px; padding: 0 9px; }
+  .prof-meus { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+  .prof-meus button { width: 100%; height: 100%; min-height: 122px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 14px; border: 0; border-radius: 6px; background: var(--c); color: var(--tinta); text-align: left; font-size: 13.5px; line-height: 1.3; }
+  .prof-meus button:hover { box-shadow: inset 0 0 0 2px var(--tinta); }
+  .prof-meus .nomes { font-size: 17px; font-weight: 700; line-height: 1.25; }
+  .prof-meus .nomes span { display: block; }
+  .prof-vazio { border: 2px dashed var(--border-strong); border-radius: 6px; padding: 14px; display: flex; align-items: center; font-size: 14px; color: var(--text-secondary); }
+  .prof-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 46px 0 18px; }
+  #profSearch { flex: 0 1 380px; }
+  .prof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px 30px; }
+  .prof { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 14px; align-content: start; }
+  .prof-ini { width: 52px; height: 52px; border-radius: 6px; display: grid; place-items: center; color: var(--tinta); font-size: 17px; font-weight: 800; font-stretch: 118%; }
+  .prof h4 { margin: 3px 0 0; font-size: 16px; line-height: 1.25; }
+  .prof-todo { margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: var(--text-secondary); }
+  .prof-uc { grid-column: 1 / -1; margin-top: 9px; min-height: 42px; display: flex; align-items: center; gap: 10px; padding: 6px 12px; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--c) var(--mistura), var(--bg)); text-align: left; font-size: 13.5px; line-height: 1.25; }
+  .prof-uc:hover { box-shadow: inset 0 0 0 2px var(--c); }
+  .prof-uc.sim { background: var(--c); color: var(--tinta); }
+  .prof-uc b { min-width: 46px; font-size: 14px; }
   footer { margin: 80px 0 0; padding: 26px 0 44px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--text-secondary); }
   footer p { margin: 0; max-width: 75ch; }
 
@@ -265,7 +277,6 @@
   @media (max-width: 1000px) {
     .faixa { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 16px; }
     .faixa > h3 { padding-top: 9px; }
-    .prof-grid { columns: 2; }
     .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grupo { grid-template-columns: minmax(0, 1fr); }
     .board { grid-template-columns: minmax(0, 1fr); }
@@ -283,7 +294,15 @@
     .bloco.fixo { grid-column: 1 / -1; min-height: 0; }
     .tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .tile { min-height: 0; }
-    .prof-grid { columns: 1; }
+    .prof-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .prof { grid-template-columns: 46px minmax(0, 1fr); gap: 0 12px; }
+    .prof-ini { width: 46px; height: 100%; min-height: 46px; grid-row: 1 / span 4; font-size: 15px; }
+    .prof h4 { margin: 0; }
+    .prof-todo { display: none; }
+    .prof-uc { grid-column: 2; margin-top: 5px; min-height: 40px; }
+    .prof-meus { grid-template-columns: minmax(0, 1fr); }
+    .prof-meus button { min-height: 0; }
+    #profSearch { flex-basis: 100%; }
     .barra .wrap { gap: 12px; }
     .barra nav { gap: 18px; }
     .conta-chip span:not(.av) { display: none; }
@@ -427,9 +446,13 @@
 </section>
 
 <section class="section" id="professores">
-  <h2>Quem dá cada cadeira</h2>
-  <p class="hint">Docentes de 2026/27. Clica na sigla para abrires a ficha.</p>
-  <input id="profSearch" type="text" placeholder="Procurar professor" aria-label="Procurar professor">
+  <h2>Quem te vai dar aulas</h2>
+  <p class="hint">Docentes de 2026/27, a partir das cadeiras que tens no Top. Clica para abrires a ficha.</p>
+  <ul class="prof-meus" id="profMeus"></ul>
+  <div class="prof-topo">
+    <h3>Todos os docentes</h3>
+    <input id="profSearch" type="text" placeholder="Procurar por nome, cadeira ou área" aria-label="Procurar docentes">
+  </div>
   <div class="prof-grid" id="profGrid"></div>
 </section>
 
@@ -866,30 +889,30 @@ function fact(icon, label, value, sub){
   document.getElementById("factGrid").innerHTML = cards.join("");
 })();
 
-function renderProfessores(filter){
-  const q = (filter||"").trim().toLowerCase();
-  const byProf = {};
-  Object.keys(DOCENTES).forEach(function(sigla){
-    DOCENTES[sigla].forEach(function(name){
-      if(!byProf[name]) byProf[name] = [];
-      byProf[name].push(sigla);
-    });
-  });
-  const names = Object.keys(byProf).filter(function(n){ return n.toLowerCase().indexOf(q) >= 0; }).sort(function(a,b){ return a.localeCompare(b); });
+function nomeCurto(n){ const w = n.split(" "); return w[0] + " " + w[w.length-1]; }
+function renderProfessores(){
+  const meus = COURSES.filter(function(c){ return c.mandatory; }).concat(rank.top.map(courseBySigla));
+  document.getElementById("profMeus").innerHTML = meus.map(function(c){
+    const d = DOCENTES[c.sigla] || [];
+    return '<li><button type="button"'+cor(c)+' data-ficha="'+c.sigla+'"><span class="nomes">'+(d.map(function(n){ return '<span>'+nomeCurto(n)+'</span>'; }).join("") || "Docente por atribuir")+'</span><span><b>'+c.sigla+'</b> '+c.nome+'</span></button></li>';
+  }).join("") + (rank.top.length ? "" : '<li class="prof-vazio">Escolhe cadeiras com a estrela e os docentes aparecem aqui.</li>');
 
-  document.getElementById("profGrid").innerHTML = names.map(function(name){
-    const badges = byProf[name].map(function(sigla){
-      const c = courseBySigla(sigla);
-      if(!c) return "";
-      const ac = AREA_COLOR[c.area];
-      return '<button type="button" class="badge" data-ficha="'+sigla+'" style="background:'+ac.bg+';color:'+ac.text+';">'+sigla+'</button>';
-    }).join("");
-    return '<div class="prof"><p>'+name+'</p>'+badges+'</div>';
-  }).join("") || '<p style="color:var(--text-muted);font-size:13px;">Nenhum professor encontrado.</p>';
+  const q = sem(document.getElementById("profSearch").value.trim()), porProf = {};
+  Object.keys(DOCENTES).forEach(function(s){ DOCENTES[s].forEach(function(n){ (porProf[n] = porProf[n] || []).push(courseBySigla(s)); }); });
+  const nomes = Object.keys(porProf).filter(function(n){
+    return sem([n].concat(porProf[n].map(function(c){ return c.sigla+" "+c.nome+" "+AREA_LABELS[c.area]; })).join(" ")).indexOf(q) !== -1;
+  }).sort(function(a,b){ return a.localeCompare(b, "pt"); });
 
+  document.getElementById("profGrid").innerHTML = nomes.map(function(n){
+    const cs = porProf[n], curto = nomeCurto(n), w = curto.split(" ");
+    // quem dá cadeiras de áreas diferentes fica com o quadrado dividido pelas cores
+    const fatia = 100 / cs.length, fundo = cs.map(function(c,i){ return 'var(--a-'+c.area+') '+i*fatia+'% '+(i+1)*fatia+'%'; }).join(", ");
+    return '<article class="prof"><div class="prof-ini" style="background:linear-gradient(135deg, '+fundo+')" aria-hidden="true">'+w[0][0]+w[1][0]+'</div>' +
+      '<div><h4>'+curto+'</h4><p class="prof-todo">'+n+'</p></div>' +
+      cs.map(function(c){ return '<button type="button" class="prof-uc'+(meus.indexOf(c) !== -1 ? ' sim' : '')+'"'+cor(c)+' data-ficha="'+c.sigla+'"><b>'+c.sigla+'</b><span>'+c.nome+'</span></button>'; }).join("") + '</article>';
+  }).join("") || '<p>Nenhum docente corresponde à pesquisa.</p>';
 }
-renderProfessores("");
-document.getElementById("profSearch").addEventListener("input", function(e){ renderProfessores(e.target.value); });
+document.getElementById("profSearch").addEventListener("input", renderProfessores);
 
 const RANK_KEY = "meic-ranking-2026";
 const OPTIONAL_COURSES = COURSES.filter(function(c){ return !c.mandatory; });
@@ -1057,6 +1080,7 @@ function renderRankStats(){
   bt.innerHTML = [0,1,2,3].map(function(i){ const c = rank.top[i] && courseBySigla(rank.top[i]); return c ? '<i class="sim" style="background:var(--a-'+c.area+')"></i>' : '<i></i>'; }).join("") + '<span>'+n+' de 4</span>';
   bt.setAttribute("aria-label", n + " de 4 escolhidas. " + status.textContent);
   renderComparar();
+  renderProfessores();
   if(typeof renderSummary === "function") renderSummary();
 }
 
