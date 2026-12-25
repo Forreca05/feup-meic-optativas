@@ -31,6 +31,10 @@ A conta fica presa ao browser onde foi criada: noutro browser, ou se limpares os
 
 Estão em `js/sigarra.js`, com o ano da ficha a que cada um aponta. VC não tem ficha própria e abre o plano de estudos. Quando saírem as fichas novas, basta trocar o número.
 
+## Descrições e comparação com a LEIC
+
+Estão em `js/descricoes.js`: o que se faz em cada cadeira, a que cadeiras da LEIC se parece e para quem é. Foram escritas a partir das fichas, não são oficiais; quem já fez a cadeira pode corrigir.
+
 ## Mudar os tópicos
 
 Estão em `js/topicos.js`: `temas` são os filtros, `lista` é o que aparece em cada cadeira (os 4 primeiros na lista, todos na ficha).

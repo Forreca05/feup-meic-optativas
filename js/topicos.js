@@ -25,7 +25,7 @@ const TOPICOS = {
   VC:   { temas: ["media", "ia"], lista: ["Processamento de imagem", "Deep learning", "Segmentação", "Extração de características", "Movimento", "Câmaras e 3D"] },
   CPA:  { temas: ["paralelo", "backend"], lista: ["GPUs com CUDA", "OpenMP", "MPI", "Memória partilhada e distribuída", "MapReduce", "Desempenho e cache"] },
   GRS:  { temas: ["devops", "redes", "backend"], lista: ["DevOps", "Automação de redes", "Integração contínua", "Monitorização", "SDN e NFV", "Balanceamento de carga", "Virtualização"] },
-  SETR: { temas: ["embutidos", "backend"], lista: ["Tempo real", "Escalonamento", "RTOS", "Debugging em hardware", "Pipelines e caches"] },
+  SETR: { temas: ["embutidos", "backend"], lista: ["Tempo real", "Escalonamento", "RTOS", "Pipelines e caches", "Compilação e debugging"] },
   GSAI: { temas: ["seguranca"], lista: [] },
   SR:   { temas: ["seguranca", "redes", "backend"], lista: ["Pentesting", "Sniffing e spoofing", "Firewalls e VPNs", "Deteção de intrusões", "TLS e IPSec", "Malware e honeypots"] },
   SSI:  { temas: ["seguranca", "backend"], lista: ["Criptografia", "Programação segura", "Segurança web", "Segurança em SOs", "Sistemas distribuídos"] },

@@ -122,6 +122,8 @@
   .tile-nome:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
   .tile-topicos { margin: 8px 0 14px; font-size: 13.5px; line-height: 1.4; }
   .tile-topicos mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .tile-topicos:has(+ .tile-leic) { margin-bottom: 5px; }
+  .tile-leic { margin: 0 0 14px; font-size: 13.5px; font-weight: 600; }
   .tile-fim { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13.5px; min-height: 26px; }
   .tile-fim b { font-size: 16px; font-variant-numeric: tabular-nums; }
   .tile .avs { margin-left: auto; }
@@ -259,6 +261,15 @@
   .modal-body h3 { font-size: 16px; margin: 26px 0 9px; }
   .modal-body p, .modal-body li { color: var(--text-secondary); margin: 0 0 5px; }
   .modal-body ul { margin: 0; padding-left: 20px; }
+  .modal-body .ficha-texto { margin: 20px 0 18px; font-size: 16.5px; line-height: 1.55; color: var(--text); }
+  .ficha-para { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+  .ficha-para p { margin: 0; padding: 13px 15px; border-radius: 6px; color: var(--text); background: var(--surface-2); }
+  .ficha-para p:first-child { background: color-mix(in srgb, var(--c) var(--mistura), var(--surface)); }
+  .ficha-para b { display: block; }
+  .modal-body .ficha-leic { list-style: none; padding: 0; }
+  .ficha-leic li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px; margin-bottom: 7px !important; }
+  .ficha-leic b { color: var(--text); font-weight: 750; }
+  .modal-body .ficha-nota { margin: 26px 0 -8px; font-size: 13px; }
   .modal-body summary { cursor: pointer; font-weight: 650; padding: 13px 0; }
   .modal-body details { border-top: 1px solid var(--border); padding-bottom: 6px; }
   .modal-body details:first-of-type { margin-top: 26px; }
@@ -364,9 +375,10 @@
     </select>
   </div>
   <fieldset class="temas" id="temas"><legend>O que queres aprender?</legend></fieldset>
+  <fieldset class="temas" id="leic" style="margin-top:18px;"><legend>De que cadeiras da LEIC gostaste?</legend></fieldset>
   <label class="checkline"><input id="noExamOnly" type="checkbox"> Só cadeiras sem exame final</label>
   <div id="list"></div>
-  <p id="emptyMsg">Nenhuma cadeira corresponde a estes filtros. Tira um tema ou muda a pesquisa.</p>
+  <p id="emptyMsg">Nenhuma cadeira corresponde a estes filtros. Tira um tema ou uma cadeira da LEIC, ou muda a pesquisa.</p>
 </section>
 
 <section class="section" id="preferencias">
@@ -466,6 +478,7 @@
 
 <script src="js/topicos.js"></script>
 <script src="js/sigarra.js"></script>
+<script src="js/descricoes.js"></script>
 <script>
 const AREA_LABELS = {
   gestao: "Métodos Quantitativos e Gestão",
@@ -645,25 +658,33 @@ function avatares(sigla){
   return '<span class="avs" role="img" aria-label="No Top de '+esc(q.map(function(p){ return p.nome; }).join(", "))+'">'+q.slice(0,3).map(avatar).join("")+(q.length>3?'<span class="av mais">+'+(q.length-3)+'</span>':'')+'</span>';
 }
 
-// temas escolhidos: filtram a lista e orientam o "Completa por mim"
-let temasSel = [];
-try { temasSel = (JSON.parse(localStorage.getItem("meic-temas")) || []).filter(function(t){ return TEMAS[t]; }); } catch(e) {}
-const temasEl = document.getElementById("temas");
-Object.keys(TEMAS).forEach(function(t){
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "tema"; b.dataset.tema = t;
-  b.setAttribute("aria-pressed", temasSel.indexOf(t) !== -1);
-  b.textContent = TEMAS[t];
-  temasEl.appendChild(b);
-});
-temasEl.addEventListener("click", function(e){
-  const b = e.target.closest(".tema"); if(!b) return;
-  const i = temasSel.indexOf(b.dataset.tema);
-  if(i === -1) temasSel.push(b.dataset.tema); else temasSel.splice(i, 1);
-  b.setAttribute("aria-pressed", i === -1);
-  try { localStorage.setItem("meic-temas", JSON.stringify(temasSel)); } catch(x) {}
-  render();
-});
+// temas e cadeiras da LEIC escolhidos: filtram a lista e orientam o "Completa por mim"
+function chips(id, chave, opcoes, rotulo){
+  let sel = [];
+  try { sel = (JSON.parse(localStorage.getItem(chave)) || []).filter(function(t){ return opcoes[t]; }); } catch(e) {}
+  const el = document.getElementById(id);
+  Object.keys(opcoes).forEach(function(t){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tema"; b.dataset.tema = t;
+    b.setAttribute("aria-pressed", sel.indexOf(t) !== -1);
+    b.textContent = rotulo(t);
+    if(rotulo(t) !== opcoes[t]){ b.title = opcoes[t]; b.setAttribute("aria-label", opcoes[t]); }
+    el.appendChild(b);
+  });
+  el.addEventListener("click", function(e){
+    const b = e.target.closest(".tema"); if(!b) return;
+    const i = sel.indexOf(b.dataset.tema);
+    if(i === -1) sel.push(b.dataset.tema); else sel.splice(i, 1);
+    b.setAttribute("aria-pressed", i === -1);
+    try { localStorage.setItem(chave, JSON.stringify(sel)); } catch(x) {}
+    render();
+  });
+  return sel;
+}
+function siglasLeic(s){ return DESCRICOES[s].leic.map(function(x){ return x[0]; }); }
+function eLista(l){ return l.length > 1 ? l.slice(0,-1).join(", ") + " e " + l[l.length-1] : l.join(""); }
+const temasSel = chips("temas", "meic-temas", TEMAS, function(t){ return TEMAS[t]; });
+const leicSel = chips("leic", "meic-leic", LEIC, function(t){ return t; });
 
 const areaSel = document.getElementById("areaFilter");
 Object.keys(AREA_LABELS).forEach(function(k){
@@ -717,6 +738,7 @@ function render(){
     if(noExam && c.exam !== false) return false;
     const tp = TOPICOS[c.sigla];
     if(temasSel.length && !tp.temas.some(function(t){ return temasSel.indexOf(t) !== -1; })) return false;
+    if(leicSel.length && !siglasLeic(c.sigla).some(function(t){ return leicSel.indexOf(t) !== -1; })) return false;
     if(q && sem([c.nome, c.sigla, c.resumo].concat(tp.lista, tp.temas.map(function(t){ return TEMAS[t]; }), c.tech).join(" ")).indexOf(q) < 0) return false;
     return true;
   });
@@ -749,6 +771,7 @@ function render(){
       '<button type="button" class="tile-nome" data-k="i'+c.sigla+'" data-ficha="'+c.sigla+'">'+c.nome+'</button>' +
       '<button type="button" class="star-btn" data-k="s'+c.sigla+'" data-estrela="'+c.sigla+'" aria-pressed="'+noTop+'" aria-label="'+c.sigla+' nas Top escolhas" title="'+(noTop?'Tirar do':'Pôr no')+' Top"><i class="ti ti-star'+(noTop?'-filled':'')+'" aria-hidden="true"></i></button>' +
       '<p class="tile-topicos">'+(lista.join(", ") || c.resumo)+'</p>' +
+      (siglasLeic(c.sigla).length ? '<p class="tile-leic">Lembra '+eLista(siglasLeic(c.sigla).slice(0,3))+'</p>' : '') +
       '<div class="tile-fim">'+(st && st.avg!==null ? '<span title="Nota média em 2025/26">Média <b>'+st.avg.toFixed(1)+'</b></span>' : '') +
         (c.comp.length ? '<span>'+(ex ? 'Exame <b>'+ex+'%</b>' : 'Sem exame')+'</span>' : '') +
         (fora ? '<span>Descartada</span>' : '') + avatares(c.sigla)+'</div></article>';
@@ -778,7 +801,7 @@ function openInfoModal(sigla){
   const c = COURSES.find(function(x){ return x.sigla === sigla; });
   if(!c) return;
   const info = INFO_EXTRA[sigla] || { objetivos:"", aprendizagem:[], programa:[], biblio:"" };
-  const tp = TOPICOS[sigla], st = distStats(c.dist), q = quem(sigla), prof = DOCENTES[sigla] || [];
+  const ds = DESCRICOES[sigla], tp = TOPICOS[sigla], st = distStats(c.dist), q = quem(sigla), prof = DOCENTES[sigla] || [];
   const noTop = rank.top.indexOf(sigla) !== -1, fora = rank.discarded.indexOf(sigla) !== -1;
   // o texto das fichas vem cortado e com marcadores soltos
   const corta = function(t, n){ t = (t||"").trim(); return t.length > n && !/[.!?;]$/.test(t) ? t.replace(/\s+\S*$/, "") + "…" : t; };
@@ -797,7 +820,9 @@ function openInfoModal(sigla){
         '<a class="btn btn-ghost" href="'+linkSigarra(sigla).url+'" target="_blank" rel="noopener">'+linkSigarra(sigla).texto+' <i class="ti ti-external-link" aria-hidden="true"></i></a></div>' +
       '<button type="button" class="modal-close" id="modalClose" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>' +
     '<div class="modal-body">' +
-      '<p style="margin-top:20px;font-size:16px;color:var(--text);">'+c.resumo+'</p>' +
+      '<p class="ficha-texto">'+ds.texto+'</p>' +
+      (ds.sim ? '<div class="ficha-para"><p><b>Vais gostar se</b> '+ds.sim+'</p><p><b>Pensa duas vezes se</b> '+ds.nao+'</p></div>' : "") +
+      sec("Se fizeste a LEIC, lembra", ds.leic.length ? '<ul class="ficha-leic">'+ds.leic.map(function(x){ return '<li><b title="'+LEIC[x[0]]+'">'+x[0]+'</b><span>'+x[1]+'</span></li>'; }).join("")+'</ul>' : "") +
       sec("Tópicos", tp.lista.length ? tags(tp.lista) : "") +
       sec("Ferramentas", c.tech.length ? tags(c.tech) : "") +
       sec("No Top de", q.length ? '<p>'+q.map(function(p){ return esc(p.nome); }).join(", ")+'</p>' : "") +
@@ -805,6 +830,7 @@ function openInfoModal(sigla){
       sec("Notas de 2025/26", st ? '<p style="margin-bottom:12px;">'+st.total+' estudantes, '+st.passRate.toFixed(0)+'% aprovados'+(st.avg!==null?', média de '+st.avg.toFixed(1):'')+'.</p>'+histHtml(c.dist) : "") +
       sec("Docentes", prof.length ? '<p>'+prof.join(", ")+'</p>' : "") +
       sec("Horário", c.horas ? '<p>'+c.horas+'</p>' : "") +
+      '<p class="ficha-nota">A descrição e as comparações com a LEIC foram escritas para este site a partir da ficha de 2025/26. Não são oficiais.</p>' +
       mais("Objetivos", info.objetivos ? '<p>'+corta(info.objetivos, 650)+'</p>' : "") +
       mais("O que vais ser capaz de fazer", ul(itens(info.aprendizagem.slice(intro + 1)))) +
       mais("Programa", ul(itens(info.programa))) +
@@ -1107,6 +1133,7 @@ function renderComparar(){
   document.getElementById("tabela").innerHTML =
     '<thead><tr><td></td>'+cs.map(function(c){ return '<th scope="col"'+cor(c)+'><span class="sigla">'+c.sigla+'</span>'+c.nome+'</th>'; }).join("")+'</tr></thead><tbody>' +
     linha("Tópicos", function(c){ return TOPICOS[c.sigla].lista.slice(0,5).join(", "); }) +
+    linha("Lembra da LEIC", function(c){ return eLista(siglasLeic(c.sigla)); }) +
     linha("Ferramentas", function(c){ return c.tech.join(", "); }) +
     linha("Avaliação", function(c){ return c.comp.map(function(x){ return x[0]+" "+x[1]+"%"; }).join("<br>"); }) +
     linha("Nota média", function(c){ return st(c, "avg", 1, ""); }) +
@@ -1136,7 +1163,8 @@ document.getElementById("autoPickBtn").addEventListener("click", function(){
       if(g < 1 || g > 3) return;
       const cobre = new Set(); let certas = 0;
       lista.forEach(function(c){
-        const t = TOPICOS[c.sigla].temas.filter(function(x){ return temasSel.indexOf(x) !== -1; });
+        const t = TOPICOS[c.sigla].temas.filter(function(x){ return temasSel.indexOf(x) !== -1; })
+          .concat(siglasLeic(c.sigla).filter(function(x){ return leicSel.indexOf(x) !== -1; }));
         if(t.length) certas++;
         t.forEach(function(x){ cobre.add(x); });
       });
@@ -1152,7 +1180,7 @@ document.getElementById("autoPickBtn").addEventListener("click", function(){
   rank.top = rank.top.concat(novas);
   saveRank();
   renderBoard();
-  showDataMsg("Juntei " + novas.join(", ") + (temasSel.length ? ", a pensar em " + temasSel.map(function(t){ return TEMAS[t]; }).join(", ") + "." : " à sorte. Escolhe temas em cima para eu acertar melhor."));
+  showDataMsg("Juntei " + novas.join(", ") + (temasSel.length + leicSel.length ? ", a pensar em " + eLista(temasSel.map(function(t){ return TEMAS[t]; }).concat(leicSel)) + "." : " à sorte. Escolhe temas ou cadeiras da LEIC na lista para eu acertar melhor."));
 });
 
 // partilhar a lista por link, sem conta
